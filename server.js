@@ -20,13 +20,15 @@ if (!process.env.GEMINI_API_KEY) {
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-// Firecrawl setup (optional — works without it, just skips research)
+// Firecrawl setup (optional — works without it, or uses RESEARCH_API_URL proxy)
 const firecrawl = process.env.FIRECRAWL_API_KEY
   ? new Firecrawl({ apiKey: process.env.FIRECRAWL_API_KEY })
   : null;
+const RESEARCH_API_URL = process.env.RESEARCH_API_URL || '';
 
 if (firecrawl) console.log('✓ Firecrawl enabled — will research companies before generating questions.');
-else console.warn('⚠ No FIRECRAWL_API_KEY — skipping company research. Questions will be generated from resume + JD only.');
+else if (RESEARCH_API_URL) console.log(`✓ Remote research proxy enabled — will use ${RESEARCH_API_URL}`);
+else console.warn('⚠ No FIRECRAWL_API_KEY or RESEARCH_API_URL — skipping company research. Questions will be generated from resume + JD only.');
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
 
@@ -66,9 +68,30 @@ function saveCachedResearch(company, role, data) {
 
 // ─── Firecrawl research ─────────────────────────────────────────────────────
 async function researchCompanyRole(company, role, jobDescription) {
-  if (!firecrawl || !company) {
-    console.log('Skipping research: firecrawl initialized =', !!firecrawl, 'company =', company);
+  if (!company) {
+    console.log('Skipping research: no company specified');
     return { insights: '', sources: [] };
+  }
+
+  if (!firecrawl) {
+    if (!RESEARCH_API_URL) {
+      console.log('Skipping research: firecrawl initialized = false, RESEARCH_API_URL = not set');
+      return { insights: '', sources: [] };
+    }
+    try {
+      console.log(`🔍 Researching "${company}" for "${role}" via remote proxy...`);
+      const resp = await fetch(RESEARCH_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ company, role, jobDescription }),
+      });
+      if (!resp.ok) throw new Error(`Proxy responded with ${resp.status}`);
+      const data = await resp.json();
+      return { insights: data.insights || '', sources: Array.isArray(data.sources) ? data.sources : [] };
+    } catch (err) {
+      console.warn(`  ⚠ Remote research proxy failed: ${err.message}`);
+      return { insights: '', sources: [] };
+    }
   }
 
   console.log(`🔍 Researching "${company}" for "${role}" with Firecrawl...`);
@@ -196,6 +219,20 @@ function extractJSON(text) {
 }
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n) + '\n[truncated]' : s);
+
+// ─── POST /api/research (hosted proxy for Firecrawl) ───────────────────────
+app.post('/api/research', async (req, res) => {
+  try {
+    const { company = '', role = '', jobDescription = '' } = req.body || {};
+    if (!company) return res.status(400).json({ error: 'company is required' });
+    if (!firecrawl) return res.status(503).json({ error: 'Research service not configured on this server' });
+    const result = await researchCompanyRole(company, role, jobDescription);
+    res.json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: err.message });
+  }
+});
 
 // ─── POST /api/start ────────────────────────────────────────────────────────
 app.post('/api/start', upload.single('resumeFile'), async (req, res) => {

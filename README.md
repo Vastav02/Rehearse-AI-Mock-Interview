@@ -1,31 +1,73 @@
-🎯 Rehearse AI – AI-Powered Mock Interview Platform
+# 🎯 Rehearse AI – Web-Powered Mock Interview Platform
 
-An intelligent mock interview platform designed to help candidates prepare for real-world technical and behavioral interviews. Rehearse AI analyzes your resume, gathers relevant interview insights for your target company and role, and conducts an interactive voice-enabled mock interview with detailed feedback and performance analysis.
+An intelligent, web-augmented AI Mock Interviewer built with **Google Gemini 2.5 Flash** and **Firecrawl**. Rehearse AI analyzes your PDF resume, researches real-world interview questions and engineering culture for your target company, and conducts an interactive voice-enabled mock interview with detailed real-time scoring.
 
-✨ Key Features
+---
 
-📄 PDF Resume Parser & Drag & Drop: Upload your PDF resume and instantly extract relevant information for a personalized interview experience.
+## ✨ Key Features
 
-🌐 Company & Role Research: Researches relevant interview questions, technologies, and company-specific insights based on your target role and organization.
+- 📄 **PDF Resume Parser & Drag & Drop**: Drag & drop your PDF resume for instant text extraction.
+- 🌐 **Real-time Web Research**: Automatically searches the web via Firecrawl for reported interview questions and tech stack insights for your target role & company.
+- 🎙️ **Voice-Enabled Mock Interview**: Speech-to-Text answer recording + Text-to-Speech voice prompts for realistic interview practice.
+- 📊 **Detailed Evaluation & Feedback**: Instant 0–10 scoring with detailed analysis of strengths, areas for improvement, and sample answers.
+- 🌓 **Dark & Light Mode**: Sleek UI with seamless theme switching and responsive glassmorphism aesthetic.
+- 📈 **Performance Report**: Comprehensive summary report generated upon interview completion.
 
-🎙️ Voice-Enabled Mock Interview: Practice answering questions using speech-to-text while receiving realistic voice-based interview prompts.
+---
 
-📊 Detailed Evaluation & Feedback: Receive 0–10 scores along with analysis of your strengths, weaknesses, and areas for improvement.
+## 🚀 Quick Start
 
-💡 Sample Answers & Suggestions: Get example responses and actionable suggestions to improve your interview performance.
+### 1. Prerequisites
+> **Note:** You must use your own **Google Gemini API Key** to run this project.
 
-📈 Performance Report: Receive a comprehensive report summarizing your interview performance after completing a session.
+- **Node.js**: v18 or higher
+- **Gemini API Key** *(Required)*: Get your own free key at [Google AI Studio](https://aistudio.google.com/)
 
-🚀 How It Works
+### 2. Installation & Setup
 
-Upload Your Resume – Add your PDF resume to personalize the interview.
+Clone the repository and install dependencies:
 
-Choose Your Target – Select the company, role, and interview focus.
+```bash
+# Clone the repository
+git clone https://github.com/Vastav02/ai-interview-mvp.git
 
-Research & Preparation – The platform gathers relevant information about the role and interview process.
+# Navigate into the project directory
+cd ai-interview-mvp
 
-Start the Interview – Answer personalized questions through an interactive voice-enabled experience.
+# Install dependencies
+npm install
+```
 
-Get Evaluated – Receive detailed scores, feedback, and improvement suggestions.
+### 3. Environment Configuration
 
-Review Your Report – Analyze your overall performance and identify areas to work on.
+Create a `.env` file in the root directory (or copy from `.env.example`):
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+PORT=3000
+```
+
+### 4. Run the Application
+
+```bash
+# Start the development server
+npm start
+```
+
+Open your browser and navigate to `http://localhost:3000`.
+
+---
+
+## 🛠️ Architecture & Tech Stack
+
+- **Frontend**: Vanilla JavaScript (Modular ES Modules), HTML5, Custom CSS with Light/Dark Mode variables, Web Speech API.
+- **Backend**: Node.js, Express.js.
+- **AI Models**: Google Gemini 2.5 Flash (`@google/genai`).
+- **Research Engine**: Firecrawl Search API.
+- **PDF Extraction**: `pdf-parse`.
+
+---
+
+## 📜 License
+
+MIT License. Free to use and modify!
