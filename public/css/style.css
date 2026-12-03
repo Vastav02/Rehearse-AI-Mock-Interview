@@ -1001,3 +1001,371 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   CLINIA-INSPIRED EDITORIAL THEME & HERO NODE GRAPH
+   ========================================================================== */
+:root, [data-theme="light"] {
+  --bg-dark: #FAF7F2;
+  --bg-mesh: none;
+  --surface: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-hover: #F3EDE3;
+  --border: #E8E1D5;
+  --border-hover: #C8BBA8;
+  --border-focus: #9A7B56;
+
+  --primary-grad: linear-gradient(135deg, #181614 0%, #332E29 100%);
+  --primary-glow: 0 8px 24px rgba(24, 22, 20, 0.12);
+
+  --text-main: #181614;
+  --text-muted: #6E675F;
+  --text-dim: #9A9288;
+  --curve-color: rgba(232, 106, 51, 0.28);
+}
+
+[data-theme="dark"] {
+  --bg-dark: #141210;
+  --bg-mesh: none;
+  --surface: #1E1B18;
+  --surface-card: #24201C;
+  --surface-hover: #2C2722;
+  --border: #332D27;
+  --border-hover: #52473D;
+  --border-focus: #C4A47C;
+
+  --primary-grad: linear-gradient(135deg, #C4A47C 0%, #9A7B56 100%);
+  --primary-glow: 0 8px 24px rgba(196, 164, 124, 0.18);
+
+  --text-main: #F5F0E8;
+  --text-muted: #A89F93;
+  --text-dim: #756D63;
+  --curve-color: rgba(242, 125, 66, 0.25);
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.brand-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.editorial-hero {
+  position: relative;
+  padding: 56px 16px 40px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-curves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.editorial-hero > *:not(.hero-curves) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.editorial-hero .hero-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  margin-bottom: 18px;
+}
+
+.editorial-hero .hero-title span {
+  background: none;
+  -webkit-text-fill-color: initial;
+  color: #9A7B56;
+}
+
+[data-theme="dark"] .editorial-hero .hero-title span {
+  color: #C4A47C;
+}
+
+.editorial-hero .hero-subtitle {
+  max-width: 560px;
+  margin: 0 auto 28px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+
+.editorial-btn-primary,
+.editorial-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+  border-radius: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.editorial-btn-primary {
+  background: #EAE4D9;
+  color: #181614;
+  border: 1px solid #DDD4C5;
+}
+
+.editorial-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(24, 22, 20, 0.08);
+}
+
+.btn-arrow-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: #181614;
+  color: #FAF7F2;
+  font-size: 0.85rem;
+}
+
+.editorial-btn-ghost {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid transparent;
+}
+
+.editorial-btn-ghost:hover {
+  background: var(--surface-hover);
+}
+
+.btn-arrow-box-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #EAE4D9;
+  color: #181614;
+  font-size: 0.8rem;
+}
+
+/* Connected Node Graph */
+.node-graph {
+  max-width: 780px;
+  margin: 0 auto 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.node-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.graph-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(24, 22, 20, 0.04);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+}
+
+.node-highlight {
+  border-color: #E86A33;
+  box-shadow: 0 4px 18px rgba(232, 106, 51, 0.14);
+}
+
+.node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dot-bronze { background: #9A7B56; }
+.dot-orange { background: #E86A33; }
+.dot-violet { background: #8B7EC8; }
+
+.graph-edge {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+
+.edge-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.tag-sand { background: #EFE8DC; color: #7C664A; }
+.tag-lavender { background: #ECEAF6; color: #615599; }
+.tag-peach { background: #FCECE4; color: #C25324; }
+
+.node-row-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.node-summary-card {
+  padding: 12px 20px;
+  gap: 12px;
+  text-align: left;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.node-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #181614;
+  color: #FAF7F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.node-card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.node-card-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.panel-glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(24, 22, 20, 0.05);
+}
+
+/* ==========================================================================
+   EDITORIAL OVERRIDES FOR NAVBAR BADGE, DROPZONE & COUNT SELECTOR
+   ========================================================================== */
+.brand-badge {
+  background: var(--surface-hover) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-main) !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: none !important;
+}
+
+.brand-badge i {
+  background: #E86A33 !important;
+  box-shadow: 0 0 0 3px rgba(232, 106, 51, 0.18) !important;
+}
+
+.pdf-dropzone {
+  background: var(--bg-dark) !important;
+  border: 1.5px dashed var(--border-hover) !important;
+}
+
+.pdf-dropzone:hover,
+.pdf-dropzone.dragover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-focus) !important;
+}
+
+.dz-icon-wrap {
+  background: #EFE8DC !important;
+  color: #7C664A !important;
+  border: 1px solid #DDD4C5 !important;
+}
+
+[data-theme="dark"] .dz-icon-wrap {
+  background: #2C2722 !important;
+  color: #C4A47C !important;
+  border-color: #3E362E !important;
+}
+
+.dz-badge {
+  background: #EFE8DC !important;
+  color: #7C664A !important;
+  border: 1px solid #DDD4C5 !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.06em !important;
+}
+
+[data-theme="dark"] .dz-badge {
+  background: #2C2722 !important;
+  color: #C4A47C !important;
+  border-color: #3E362E !important;
+}
+
+.count-btn.active,
+.count-pill.active,
+.seg-btn.active {
+  background: #181614 !important;
+  color: #FAF7F2 !important;
+  border-color: #181614 !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .count-btn.active,
+[data-theme="dark"] .count-pill.active,
+[data-theme="dark"] .seg-btn.active {
+  background: #C4A47C !important;
+  color: #141210 !important;
+  border-color: #C4A47C !important;
+}

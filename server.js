@@ -361,6 +361,7 @@ Return ONLY this JSON (no markdown):
 
     const { text } = await askGemini({ system, prompt, maxTokens: 1500 });
     const feedback = extractJSON(text);
+    if (skipped) feedback.score = 0;
     s.history[index] = { question: q.question, type: q.type, answer: skipped ? '(skipped)' : answer, feedback };
     res.json(feedback);
   } catch (err) {
@@ -377,6 +378,26 @@ app.post('/api/finish', async (req, res) => {
 
     const answered = s.history.filter(Boolean);
     if (!answered.length) return res.status(400).json({ error: 'Answer at least one question first.' });
+
+    const nonSkipped = answered.filter((h) => h.answer !== '(skipped)');
+    if (nonSkipped.length === 0) {
+      return res.json({
+        overallScore: 0,
+        verdict: 'All questions were skipped. Answer the interview questions to receive a real evaluation.',
+        strengths: ['No answers were submitted during this session'],
+        weakAreas: ['All interview questions were skipped'],
+        nextSteps: [
+          'Attempt answering each question using voice or text',
+          'Review the sample answers to structure your responses',
+          'Restart the mock interview when ready',
+        ],
+        sources: s.sources || [],
+      });
+    }
+
+    const avgScore100 = Math.round(
+      (answered.reduce((sum, h) => sum + (Number(h.feedback?.score) || 0), 0) / answered.length) * 10
+    );
 
     const system = 'You are an interview coach writing a debrief. Reply with a single JSON object only, no markdown.';
     const prompt = `Role: ${s.role || 'see job description'} at ${s.company || 'the company'}
@@ -395,7 +416,9 @@ Return ONLY this JSON (no markdown):
 }`;
 
     const { text } = await askGemini({ system, prompt, maxTokens: 1500 });
-    res.json({ ...extractJSON(text), sources: s.sources || [] });
+    const report = extractJSON(text);
+    report.overallScore = avgScore100;
+    res.json({ ...report, sources: s.sources || [] });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Could not build the report. Please try again.' });
