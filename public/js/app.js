@@ -202,7 +202,15 @@ document.addEventListener('DOMContentLoaded', () => {
     hideSetupError();
     const selectedPdfFile = getSelectedPdfFile();
     const jd = $('jd').value.trim();
+    const geminiApiKey = $('geminiApiKey').value.trim();
+    const company = $('company').value.trim();
+    const role = $('role').value.trim();
 
+    if (!geminiApiKey) {
+      showSetupError('Please enter your Google Gemini API key to start the interview.');
+      $('geminiApiKey').focus();
+      return;
+    }
     if (!selectedPdfFile) {
       showSetupError('Please upload your resume in PDF format before proceeding.');
       return;
@@ -211,12 +219,23 @@ document.addEventListener('DOMContentLoaded', () => {
       showSetupError('Please paste a full job description (at least 50 characters).');
       return;
     }
+    if (!company) {
+      showSetupError('Please enter the target Company Name.');
+      $('company').focus();
+      return;
+    }
+    if (!role) {
+      showSetupError('Please enter the Target Role.');
+      $('role').focus();
+      return;
+    }
 
     const fd = new FormData();
+    fd.append('geminiApiKey', geminiApiKey);
     fd.append('resumeFile', selectedPdfFile);
     fd.append('jobDescription', jd);
-    fd.append('company', $('company').value.trim());
-    fd.append('role', $('role').value.trim());
+    fd.append('company', company);
+    fd.append('role', role);
     fd.append('count', state.selectedCount);
 
     $('startBtn').disabled = true;

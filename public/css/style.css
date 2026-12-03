@@ -1059,7 +1059,7 @@ body {
 
 .editorial-hero {
   position: relative;
-  padding: 56px 16px 40px;
+  padding: 18px 16px 16px;
   text-align: center;
   overflow: hidden;
 }
@@ -1109,7 +1109,7 @@ body {
 
 .editorial-hero .hero-subtitle {
   max-width: 560px;
-  margin: 0 auto 28px;
+  margin: 0 auto 20px;
   font-size: 0.98rem;
   line-height: 1.6;
   color: var(--text-muted);
@@ -1187,11 +1187,11 @@ body {
 /* Connected Node Graph */
 .node-graph {
   max-width: 780px;
-  margin: 0 auto 12px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
 }
 
 .node-row {
@@ -1368,4 +1368,20 @@ body {
   background: #C4A47C !important;
   color: #141210 !important;
   border-color: #C4A47C !important;
+}
+
+/* High-contrast error banner */
+.error-box,
+#setupError {
+  background: #FEF2F2 !important;
+  color: #991B1B !important;
+  border: 1.5px solid #F87171 !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="dark"] .error-box,
+[data-theme="dark"] #setupError {
+  background: rgba(127, 29, 29, 0.35) !important;
+  color: #FECACA !important;
+  border-color: #EF4444 !important;
 }

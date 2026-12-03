@@ -13,13 +13,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
-if (!process.env.GEMINI_API_KEY) {
-  console.error('Missing GEMINI_API_KEY. Add your key to .env file.');
-  process.exit(1);
-}
-
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
 // Firecrawl setup (optional — works without it, or uses RESEARCH_API_URL proxy)
 const firecrawl = process.env.FIRECRAWL_API_KEY
   ? new Firecrawl({ apiKey: process.env.FIRECRAWL_API_KEY })
@@ -183,10 +176,11 @@ async function researchCompanyRole(company, role, jobDescription) {
 }
 
 // ─── Gemini helpers ─────────────────────────────────────────────────────────
-async function askGemini({ system, prompt, maxTokens = 4000 }, retries = 3) {
+async function askGemini({ apiKey, system, prompt, maxTokens = 4000 }, retries = 3) {
+  const client = new GoogleGenAI({ apiKey });
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
-      const response = await ai.models.generateContent({
+      const response = await client.models.generateContent({
         model: MODEL,
         contents: prompt,
         config: {
@@ -237,7 +231,9 @@ app.post('/api/research', async (req, res) => {
 // ─── POST /api/start ────────────────────────────────────────────────────────
 app.post('/api/start', upload.single('resumeFile'), async (req, res) => {
   try {
-    const { jobDescription = '', company = '', role = '' } = req.body;
+    const { jobDescription = '', company = '', role = '', geminiApiKey = '' } = req.body;
+    const apiKey = geminiApiKey.trim();
+    if (!apiKey) return res.status(400).json({ error: 'Please enter your Google Gemini API key.' });
     const count = Math.min(Math.max(parseInt(req.body.count, 10) || 8, 3), 12);
 
     let resume = (req.body.resumeText || '').trim();
@@ -248,6 +244,8 @@ app.post('/api/start', upload.single('resumeFile'), async (req, res) => {
 
     if (resume.length < 100) return res.status(400).json({ error: 'Please upload a valid resume PDF with readable text content.' });
     if (jobDescription.trim().length < 50) return res.status(400).json({ error: 'Add the job description.' });
+    if (!company.trim()) return res.status(400).json({ error: 'Company name is required.' });
+    if (!role.trim()) return res.status(400).json({ error: 'Target role is required.' });
 
     // ── Firecrawl research (runs in parallel-safe way) ──
     const { insights: companyResearch, sources: researchSources } = await researchCompanyRole(company, role, jobDescription);
@@ -293,13 +291,14 @@ Return ONLY this JSON (no markdown):
   ]
 }`;
 
-    const { text } = await askGemini({ system, prompt, maxTokens: 6000 });
+    const { text } = await askGemini({ apiKey, system, prompt, maxTokens: 6000 });
     const plan = extractJSON(text);
     if (!Array.isArray(plan.questions) || !plan.questions.length) throw new Error('No questions generated');
 
     const id = randomUUID();
     sessions.set(id, {
       id, company, role,
+      geminiApiKey: apiKey,
       resume: clip(resume, 8000),
       jobDescription: clip(jobDescription, 8000),
       summary: plan.candidateSummary,
@@ -359,7 +358,7 @@ Return ONLY this JSON (no markdown):
   "followUp": "one follow-up question an interviewer would likely ask"
 }`;
 
-    const { text } = await askGemini({ system, prompt, maxTokens: 1500 });
+    const { text } = await askGemini({ apiKey: s.geminiApiKey, system, prompt, maxTokens: 1500 });
     const feedback = extractJSON(text);
     if (skipped) feedback.score = 0;
     s.history[index] = { question: q.question, type: q.type, answer: skipped ? '(skipped)' : answer, feedback };
@@ -415,7 +414,7 @@ Return ONLY this JSON (no markdown):
   "nextSteps": ["3 concrete things to practice"]
 }`;
 
-    const { text } = await askGemini({ system, prompt, maxTokens: 1500 });
+    const { text } = await askGemini({ apiKey: s.geminiApiKey, system, prompt, maxTokens: 1500 });
     const report = extractJSON(text);
     report.overallScore = avgScore100;
     res.json({ ...report, sources: s.sources || [] });

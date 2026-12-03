@@ -146,12 +146,12 @@
         <!-- Metadata Row -->
         <div class="meta-row">
           <div class="form-group">
-            <label class="form-label" for="company">Company Name</label>
+            <label class="form-label" for="company"><span>Company Name<span class="req">*</span></span></label>
             <input type="text" class="glass-input" id="company" placeholder="e.g. Google, Flipkart, Stripe">
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="role">Target Role</label>
+            <label class="form-label" for="role"><span>Target Role<span class="req">*</span></span></label>
             <input type="text" class="glass-input" id="role" placeholder="e.g. Senior Frontend Engineer">
           </div>
 
@@ -164,6 +164,15 @@
               <button type="button" class="count-pill" data-val="10">10</button>
             </div>
           </div>
+        </div>
+
+        <!-- API Key -->
+        <div class="form-group" style="margin-top: 18px;">
+          <div class="form-label">
+            <label for="geminiApiKey">API Key<span class="req">*</span></label>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="form-sublabel" style="color: #9A7B56; text-decoration: underline; font-weight: 500;">Don't have one? Get API Key in Google AI Studio →</a>
+          </div>
+          <input type="password" class="glass-input" id="geminiApiKey" placeholder="Paste your API key (AIza...)" autocomplete="off">
         </div>
 
         <div style="margin-top: 32px;">

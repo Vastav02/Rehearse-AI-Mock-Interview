@@ -18,10 +18,10 @@ An intelligent, web-augmented AI Mock Interviewer built with **Google Gemini 2.5
 ## 🚀 Quick Start
 
 ### 1. Prerequisites
-> **Note:** You must use your own **Google Gemini API Key** to run this project.
+> **Note:** Users enter their own **AI API Key** (such as Google Gemini, Claude, or other supported providers) directly in the web UI before starting an interview.
 
 - **Node.js**: v18 or higher
-- **Gemini API Key** *(Required)*: Get your own free key at [Google AI Studio](https://aistudio.google.com/)
+- **AI API Key** *(Entered in UI)*: Provide your own API key (e.g., from [Google AI Studio](https://aistudio.google.com/apikey) for Gemini, Anthropic for Claude, etc.)
 
 ### 2. Installation & Setup
 
@@ -40,11 +40,12 @@ npm install
 
 ### 3. Environment Configuration
 
-Create a `.env` file in the root directory (or copy from `.env.example`):
+Create a `.env` file in the root directory only if you want to customize optional server settings (such as `PORT` or `RESEARCH_API_URL`):
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
 PORT=3000
+# Optional: URL of a hosted /api/research proxy
+# RESEARCH_API_URL=https://your-hosted-app.com/api/research
 ```
 
 ### 4. Run the Application
